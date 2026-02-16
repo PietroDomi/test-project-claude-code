@@ -1,0 +1,53 @@
+# =============================================================
+# Scraper Configuration for today.it
+# =============================================================
+
+# Authors to monitor.  The scraper matches these names
+# (case-insensitive) against the byline of every article it finds.
+authors:
+  - "Mario Rossi"
+  - "Giulia Bianchi"
+  # Add more authors below:
+  # - "Nome Cognome"
+
+# Email settings (credentials are loaded from environment variables
+# or from a .env file — see .env.example).
+email:
+  # SMTP server settings
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 587
+  use_tls: true
+
+  # Sender address (must match the authenticated account)
+  from_address: "your-email@gmail.com"
+
+  # Recipients — one or more addresses
+  recipients:
+    - "recipient1@example.com"
+    - "recipient2@example.com"
+
+# Schedule — how often the scraper runs.
+# Supported units: minutes, hours, days.
+schedule:
+  interval: 30
+  unit: "minutes"
+
+# Sections of today.it to scrape.  Each section corresponds to a
+# top-level URL path (e.g. https://www.today.it/cronaca).
+# Leave empty or remove to scrape only the homepage.
+sections:
+  - ""            # homepage
+  - "cronaca"
+  - "politica"
+  - "economia"
+  - "mondo"
+  - "sport"
+  - "tecnologia"
+  - "spettacoli"
+
+# Logging level: DEBUG, INFO, WARNING, ERROR
+log_level: "INFO"
+
+# Path to the SQLite database that tracks which articles have
+# already been sent (to avoid duplicates).
+db_path: "sent_articles.db"
